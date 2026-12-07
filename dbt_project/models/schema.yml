@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_orders
+    columns:
+      - name: order_id
+        tests: [not_null, unique]
+      - name: customer_id
+        tests: [not_null]
+  - name: stg_order_items
+    columns:
+      - name: order_item_key
+        tests: [not_null, unique]
+      - name: order_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+              config:
+                severity: warn
+  - name: stg_customers
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+  - name: stg_sellers
+    columns:
+      - name: seller_id
+        tests: [not_null, unique]
+  - name: fct_orders_delivery
+    columns:
+      - name: order_id
+        tests: [not_null, unique]
+  - name: mart_monthly_kpis
+    columns:
+      - name: purchase_month
+        tests: [not_null, unique]
+  - name: mart_state_performance
+    columns:
+      - name: customer_state
+        tests: [not_null, unique]
+  - name: mart_seller_performance
+    columns:
+      - name: seller_id
+        tests: [not_null, unique]

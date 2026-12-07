@@ -1,0 +1,17 @@
+name: logistics_lakehouse
+version: "1.0.0"
+config-version: 2
+profile: logistics_lakehouse
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+models:
+  logistics_lakehouse:
+    silver:
+      +materialized: table
+    gold:
+      +materialized: table
